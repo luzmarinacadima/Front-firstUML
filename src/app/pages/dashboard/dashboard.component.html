@@ -1,0 +1,61 @@
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Dashboard</h2>
+  
+    <!-- Tarjetas de resumen -->
+    <div class="row">
+      <!-- Tarjeta 1: Resumen de Pizarras -->
+      <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+          <div class="card-header">Pizarras</div>
+          <div class="card-body">
+            <h5 class="card-title">Total Pizarras: 10</h5>
+            <p class="card-text">Crea, edita y elimina pizarras de tus proyectos.</p>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Tarjeta 2: Resumen de Usuarios -->
+      <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+          <div class="card-header">Usuarios</div>
+          <div class="card-body">
+            <h5 class="card-title">Total Usuarios: 50</h5>
+            <p class="card-text">Gestión de usuarios y permisos en las pizarras.</p>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Tarjeta 3: Invitaciones Pendientes -->
+      <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+          <div class="card-header">Invitaciones</div>
+          <div class="card-body">
+            <h5 class="card-title">Invitaciones Pendientes: 5</h5>
+            <p class="card-text">Revisa y gestiona invitaciones a las pizarras.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Gráficas de actividad -->
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <h5>Actividad Reciente</h5>
+        <div class="card">
+          <div class="card-body">
+            <canvas id="activityChart"></canvas> <!-- Puedes usar Chart.js aquí -->
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <h5>Usuarios Activos</h5>
+        <div class="card">
+          <div class="card-body">
+            <canvas id="usersChart"></canvas> <!-- Otra gráfica opcional -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,63 @@
+<section>
+    <div class="example-button-row mb-4 d-flex justify-content-around">
+      <!-- Botón para crear una nueva pizarra -->
+      <button mat-fab extended (click)="abrirModal()">
+        <mat-icon>add_circle</mat-icon>
+        Crear Pizarra
+      </button>
+  
+      <!-- Botón para unirte a una pizarra -->
+      <button mat-fab extended  (click)="abrirModalParaUnirse()">
+        <mat-icon>group_add</mat-icon>
+        Unirte a Pizarra
+      </button>
+    </div>
+  </section>
+  <mat-divider></mat-divider>
+  
+  <mat-divider></mat-divider>
+  
+  <section *ngIf="pizarras && pizarras.length > 0" class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let pizarra of pizarras">
+        <mat-card class="pizarra-card" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>{{ pizarra.nombre }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Codigo:{{ pizarra.codigo }}</p>
+            
+          </mat-card-content>
+          <mat-card-content>
+            <p [ngClass]="{'text-success': pizarra.rol, 'text-warning': !pizarra.rol}">
+                {{ pizarra.rol || 'INVITADO' }}
+              </p>
+          </mat-card-content>
+          <mat-card-footer class="example-card-footer">
+            <mat-chip-set aria-label="Opciones de pizarra">
+              <div *ngIf="pizarra.rol" class="example-button-container">
+                <button mat-fab aria-label="Eliminar" (click)="eliminar(pizarra.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+              <div *ngIf="pizarra.rol" class="example-button-container">
+                <button mat-fab aria-label="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div>
+              <div class="example-button-container">
+                <button mat-fab aria-label="Ver" (click)="entrar(pizarra)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </div>
+            </mat-chip-set>
+          </mat-card-footer>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+  
+  <section *ngIf="pizarras && pizarras.length === 0">
+    <p>No hay pizarras disponibles.</p>
+  </section>
+  

@@ -1,0 +1,69 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center" >
+  <div class="w-100" style="max-width: 400px;">
+    <div class="login-logo text-center mb-4">
+      <i class="fas fa-graduation-cap fa-3x"></i>
+    </div>
+    <div class="card">
+      <div class="card-body login-card-body">
+        <p class="login-box-msg text-center">
+          Sign in to start your session
+        </p>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="input-group mb-3">
+            <input id="email" formControlName="email" class="form-control" placeholder="Email" type="email" />
+            <div class="input-group-append">
+              <div class="input-group-text"><i class="fas fa-envelope"></i></div>
+            </div>
+          </div>
+          <div *ngIf="email.invalid && (email.dirty || email.touched)"
+          class="text-danger">
+          <div *ngIf="email.errors?.['required']">
+              El Email es requerido.
+          </div>
+          <div *ngIf="email.errors?.['email']">
+              El Email debe tener un formato válido.
+          </div>
+      </div>
+          <div class="input-group mb-3">
+            <input id="password" formControlName="password" class="form-control" placeholder="Password" type="password"/>
+            <div class="input-group-append">
+              <div class="input-group-text"><i class="fas fa-lock"></i></div>
+            </div>
+            
+          </div>
+          <div *ngIf="password.invalid && (password.dirty || password.touched)"
+          class="text-danger">
+          <div *ngIf="password.errors?.['required']">
+              El Password es requerido.
+          </div>
+      </div>
+          <div class="row">
+            <div class="col-8">
+              <div class="icheck-primary">
+                <input type="checkbox" id="remember" />
+                <label for="remember"> Remember Me </label>
+              </div>
+            </div>
+            <div class="col-4">
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-sign-in-alt mr-1"></i> Sign In
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="social-auth-links text-center mb-3">
+          <p>- OR -</p>
+          <a href="#" class="btn btn-block btn-primary">
+            <i class="fab fa-google mr-2"></i> Sign in using Google
+          </a>
+        </div>
+        <p class="mb-1">
+          <a class="text-decoration-none" href="">I forgot my password</a>
+        </p>
+        <p class="mb-0">
+          <a class="text-center text-decoration-none" (click)="irASeccionDeRegistro()">Register a new membership</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
