@@ -64,6 +64,7 @@ export class LoginService {
     );
   }
   register(credentials: RegisterRequest): Observable<any> {   
+    console.log('Register credentials:', credentials);
     const url = `${this.uri}/comarapa/usuario/auth/registrate`;
     console.log(credentials)
     return this.http.post<any>(url,credentials).pipe(
